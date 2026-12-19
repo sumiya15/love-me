@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#efe4d5" />
+    <meta name="description" content="A little camera booth for stepping into a softer, stranger world." />
+    <title>A little elsewhere — camera booth</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=DM+Sans:wght@400;500;600;700&family=GFS+Didot&family=Noto+Naskh+Arabic:wght@400;500&family=Noto+Serif+Bengali:wght@400;500&family=Noto+Serif+Devanagari:wght@400;500&family=Noto+Serif+Hebrew:wght@400;500&family=Noto+Serif+JP:wght@400;500&family=Noto+Serif+KR:wght@400;500&family=Noto+Serif+SC:wght@400;500&family=Noto+Serif+Thai:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <main>
+      <canvas id="stage" aria-label="Live mirrored camera preview with visual effects" role="img"></canvas>
+      <video id="camera" autoplay muted playsinline aria-hidden="true"></video>
+      <canvas id="tracker" aria-hidden="true"></canvas>
+
+      <section id="landing" class="screen landing" aria-labelledby="landing-title">
+        <div class="landing__content">
+          <span class="eyebrow"><span class="eyebrow__dot"></span> YOUR LITTLE CAMERA BOOTH</span>
+          <h1 id="landing-title">A little<br /><em>elsewhere.</em></h1>
+          <p>Show an open hand to reveal effect one. Wave across the frame to move through the four scenes.</p>
+          <button id="start-button" class="button button--dark" type="button">
+            <span>Start the booth</span><span class="button__arrow" aria-hidden="true">↗</span>
+          </button>
+          <p class="privacy-note"><span aria-hidden="true">◉</span> Camera stays on your device. Nothing is uploaded.</p>
+          <p id="start-error" class="error-message" role="alert" hidden></p>
+        </div>
+        <span class="landing__caption" aria-hidden="true">A MOMENT, IN ANOTHER LIGHT &nbsp;·&nbsp; NO. 01</span>
+      </section>
+
+      <section id="booth" class="screen booth" aria-label="Camera booth" hidden>
+        <header class="booth__topbar">
+          <a class="wordmark" href="#" id="home-button" aria-label="Return to the landing screen">somewhere<span>soft</span></a>
+          <div class="live-pill"><span class="live-pill__dot"></span><span>LIVE</span></div>
+        </header>
+
+        <div class="booth__message" aria-live="polite">
+          <span class="message__sparkle" aria-hidden="true">✳</span>
+          <span id="booth-message">Show an open palm to reveal effect one</span>
+        </div>
+
+        <div class="booth__footer">
+          <p id="tracking-status" class="tracking-status" aria-live="polite">
+            <span class="status-dot"></span><span>Starting hand tracking…</span>
+          </p>
+          <div class="booth__actions">
+            <span id="effect-indicator" class="effect-indicator" aria-live="polite">0 / 4</span>
+            <button id="record-button" class="button button--record" type="button">
+              <span class="record-icon" aria-hidden="true"></span><span id="record-label">Record</span>
+            </button>
+          </div>
+          <p class="booth__footnote">EVERYTHING HAPPENS RIGHT HERE, IN YOUR BROWSER</p>
+        </div>
+      </section>
+
+      <section id="review" class="screen review" aria-labelledby="review-title" hidden>
+        <div class="review__card">
+          <span class="eyebrow"><span class="eyebrow__dot"></span> YOUR LITTLE MEMORY</span>
+          <h2 id="review-title">Keep this<br /><em>moment.</em></h2>
+          <video id="recording-preview" playsinline controls loop aria-label="Preview your recorded video"></video>
+          <div class="review__actions">
+            <a id="download-button" class="button button--dark" download="a-little-elsewhere.webm">
+              <span>Save video</span><span class="button__arrow" aria-hidden="true">↓</span>
+            </a>
+            <button id="share-button" class="button button--light" type="button" hidden>Share</button>
+          </div>
+          <p id="share-status" class="share-status" role="status" aria-live="polite"></p>
+          <button id="back-button" class="text-button" type="button">← &nbsp; Back to the booth</button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
